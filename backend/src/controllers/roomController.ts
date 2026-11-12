@@ -3,7 +3,7 @@ import { prisma } from '../utils/prisma';
 import { AuthenticatedRequest } from '../middleware/auth';
 import { AppError } from '../middleware/errorHandler';
 import { emitToProperty } from '../services/socket';
-import { io } from '../index';
+import { io } from '../app';
 import { resolvePropertyId, toDateOnly, todayDateOnly } from '../services/property';
 import { ACTIVE_RESERVATION_STATUSES, syncRoomStatus } from '../services/inventory';
 

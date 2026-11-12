@@ -3,7 +3,7 @@ import { prisma } from '../utils/prisma';
 import { AuthenticatedRequest } from '../middleware/auth';
 import { AppError } from '../middleware/errorHandler';
 import { emitToProperty } from '../services/socket';
-import { io } from '../index';
+import { io } from '../app';
 import PDFDocument from 'pdfkit';
 
 import { generateReference as makeReference, round2 } from '../services/property';

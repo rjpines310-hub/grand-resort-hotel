@@ -3,7 +3,7 @@ import { prisma } from '../utils/prisma';
 import { AuthenticatedRequest } from '../middleware/auth';
 import { AppError } from '../middleware/errorHandler';
 import { emitToProperty } from '../services/socket';
-import { io } from '../index';
+import { io } from '../app';
 
 export const roomTypeController = {
   async create(req: AuthenticatedRequest, res: Response) {

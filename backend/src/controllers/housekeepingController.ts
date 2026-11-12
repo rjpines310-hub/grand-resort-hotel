@@ -4,7 +4,7 @@ import { AuthenticatedRequest } from '../middleware/auth';
 import { AppError } from '../middleware/errorHandler';
 import { syncRoomStatus } from '../services/inventory';
 import { emitToProperty, emitToUser } from '../services/socket';
-import { io } from '../index';
+import { io } from '../app';
 import { startOfDay, endOfDay } from 'date-fns';
 
 export const housekeepingController = {

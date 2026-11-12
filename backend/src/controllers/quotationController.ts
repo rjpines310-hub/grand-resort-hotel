@@ -4,7 +4,7 @@ import { AuthenticatedRequest } from '../middleware/auth';
 import { AppError } from '../middleware/errorHandler';
 import { sendEmail } from '../services/email';
 import { emitToProperty } from '../services/socket';
-import { io } from '../index';
+import { io } from '../app';
 import PDFDocument from 'pdfkit';
 import {
   escapeHtml, generateReference as makeReference, getNumericSettings, nightsBetween, round2, toDateOnly,

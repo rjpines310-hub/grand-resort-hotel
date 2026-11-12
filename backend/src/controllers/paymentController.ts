@@ -7,7 +7,7 @@ import { AppError } from '../middleware/errorHandler';
 import { config } from '../config';
 import { emitToProperty } from '../services/socket';
 import { sendEmail } from '../services/email';
-import { io } from '../index';
+import { io } from '../app';
 import { generateReference, round2 } from '../services/property';
 import { recalcFolio } from '../services/folio';
 

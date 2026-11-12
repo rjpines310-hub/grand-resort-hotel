@@ -5,7 +5,7 @@ import { AppError } from '../middleware/errorHandler';
 import { sendEmail } from '../services/email';
 import { resolvePropertyId } from '../services/property';
 import { emitToUser } from '../services/socket';
-import { io } from '../index';
+import { io } from '../app';
 
 export const notificationController = {
   async list(req: AuthenticatedRequest, res: Response) {

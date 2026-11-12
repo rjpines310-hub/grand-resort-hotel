@@ -6,7 +6,7 @@ import { getPrimaryProperty } from '../services/property';
 
 const propertyOf = async (room?: { propertyId: string } | null) => room?.propertyId ?? (await getPrimaryProperty()).id;
 import { emitToProperty, emitToUser } from '../services/socket';
-import { io } from '../index';
+import { io } from '../app';
 
 export const maintenanceController = {
   async listTasks(req: AuthenticatedRequest, res: Response) {

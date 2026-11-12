@@ -1,5 +1,22 @@
 import dotenv from 'dotenv';
+import { createHmac } from 'crypto';
 dotenv.config();
+
+const isProduction = process.env.NODE_ENV === 'production';
+
+/**
+ * Secrets must never fall back to a value published in the source code in production.
+ * When one is not configured, derive it from the (secret) database URL so a demo
+ * deployment works without extra setup; set JWT_SECRET etc. explicitly for real use.
+ */
+function secret(name: string, devDefault: string): string {
+  const value = process.env[name];
+  if (value) return value;
+  if (!isProduction) return devDefault;
+  const seed = process.env.DATABASE_URL;
+  if (!seed) throw new Error(`${name} must be set in production`);
+  return createHmac('sha256', seed).update(`grand-resort:${name}`).digest('hex');
+}
 
 export const config = {
   env: process.env.NODE_ENV || 'development',
@@ -8,15 +25,18 @@ export const config = {
   frontendUrl: process.env.FRONTEND_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173',
 
   jwt: {
-    secret: process.env.JWT_SECRET || 'default-secret-change-me',
+    secret: secret('JWT_SECRET', 'dev-jwt-secret'),
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
-    refreshSecret: process.env.JWT_REFRESH_SECRET || 'default-refresh-secret-change-me',
+    refreshSecret: secret('JWT_REFRESH_SECRET', 'dev-refresh-secret'),
     refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '30d',
   },
 
   cookie: {
-    secret: process.env.COOKIE_SECRET || 'default-cookie-secret-change-me',
-    domain: process.env.COOKIE_DOMAIN || 'localhost',
+    secret: secret('COOKIE_SECRET', 'dev-cookie-secret'),
+    // Unset means a host-only cookie for whatever domain serves the app.
+    domain: process.env.COOKIE_DOMAIN || undefined,
+    // The site and API share one origin, so Lax is enough and blocks cross-site request forgery.
+    sameSite: (process.env.COOKIE_SAMESITE as 'lax' | 'strict' | 'none' | undefined) || 'lax',
   },
 
   redis: {

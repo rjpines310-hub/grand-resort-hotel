@@ -5,7 +5,7 @@ import { AuthenticatedRequest } from '../middleware/auth';
 import { AppError } from '../middleware/errorHandler';
 import { sendEmail } from '../services/email';
 import { emitToProperty } from '../services/socket';
-import { io } from '../index';
+import { io } from '../app';
 import {
   escapeHtml, generateReference, nightsBetween, resolvePropertyId, round2, toDateOnly, todayDateOnly,
 } from '../services/property';

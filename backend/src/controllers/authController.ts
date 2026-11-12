@@ -29,17 +29,17 @@ const setTokenCookies = (res: Response, accessToken: string, refreshToken: strin
   res.cookie('accessToken', accessToken, {
     httpOnly: true,
     secure: isProduction,
-    sameSite: isProduction ? 'none' : 'lax',
+    sameSite: config.cookie.sameSite,
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    domain: isProduction ? config.cookie.domain : undefined,
+    domain: config.cookie.domain,
   });
 
   res.cookie('refreshToken', refreshToken, {
     httpOnly: true,
     secure: isProduction,
-    sameSite: isProduction ? 'none' : 'lax',
+    sameSite: config.cookie.sameSite,
     maxAge: 30 * 24 * 60 * 60 * 1000,
-    domain: isProduction ? config.cookie.domain : undefined,
+    domain: config.cookie.domain,
   });
 };
 
@@ -49,15 +49,15 @@ const clearTokenCookies = (res: Response) => {
   res.clearCookie('accessToken', {
     httpOnly: true,
     secure: isProduction,
-    sameSite: isProduction ? 'none' : 'lax',
-    domain: isProduction ? config.cookie.domain : undefined,
+    sameSite: config.cookie.sameSite,
+    domain: config.cookie.domain,
   });
 
   res.clearCookie('refreshToken', {
     httpOnly: true,
     secure: isProduction,
-    sameSite: isProduction ? 'none' : 'lax',
-    domain: isProduction ? config.cookie.domain : undefined,
+    sameSite: config.cookie.sameSite,
+    domain: config.cookie.domain,
   });
 };
 
