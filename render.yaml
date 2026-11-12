@@ -1,0 +1,38 @@
+# One-click demo deployment on Render's free tier.
+# The API serves the built website from the same origin, so a single web service is enough.
+services:
+  - type: web
+    name: grand-resort-demo
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: >-
+      cd frontend && npm ci --include=dev && VITE_DEMO_LOGIN=true npm run build &&
+      cd ../backend && npm ci --include=dev && npx prisma generate &&
+      npx prisma db push --skip-generate && npx tsx prisma/seed.ts
+    startCommand: cd backend && npx tsx src/index.ts
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: grand-resort-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Manila
+
+databases:
+  - name: grand-resort-db
+    plan: free
+    region: singapore
+    databaseName: hotel
+    user: hotel

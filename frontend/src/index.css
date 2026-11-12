@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 53% 96%;
+    --foreground: 160 16% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 16% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 16% 16%;
+    --primary: 163 48% 17%;
+    --primary-foreground: 42 53% 96%;
+    --secondary: 40 44% 89%;
+    --secondary-foreground: 160 16% 16%;
+    --muted: 40 36% 92%;
+    --muted-foreground: 50 6% 38%;
+    --accent: 40 44% 89%;
+    --accent-foreground: 160 16% 16%;
+    --destructive: 12 59% 45%;
+    --destructive-foreground: 42 53% 96%;
+    --border: 40 24% 85%;
+    --input: 40 24% 80%;
+    --ring: 40 59% 45%;
+    --radius: 0.375rem;
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-hotel-gold;
+  }
+  .display {
+    @apply font-serif font-medium leading-[1.08] tracking-[-0.01em];
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-[1240px] px-5 md:px-8;
+  }
+  .field {
+    @apply block h-10 w-full rounded-md border border-input bg-white px-3 text-sm text-foreground transition-colors placeholder:text-hotel-warmGray/70 focus:border-hotel-gold focus:outline-none focus:ring-2 focus:ring-hotel-gold/30 disabled:cursor-not-allowed disabled:bg-muted;
+  }
+  textarea.field {
+    @apply h-auto py-2;
+  }
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-medium transition-[background-color,color,border-color,transform] duration-200 active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-hotel-forest text-hotel-ivory hover:bg-hotel-deep;
+  }
+  .btn-gold {
+    @apply btn bg-hotel-goldSoft text-hotel-deep hover:bg-[#EBD398];
+  }
+  .btn-outline {
+    @apply btn border border-input bg-white text-foreground hover:border-hotel-forest;
+  }
+  .btn-ghost {
+    @apply btn text-foreground hover:bg-muted;
+  }
+  .btn-danger {
+    @apply btn bg-hotel-coral text-white hover:bg-[#9c3c26];
+  }
+  .btn-sm {
+    @apply h-8 px-3 text-[0.8rem];
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-out-soft);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+  /* The tide line: the resort's hairline divider, used in place of plain rules. */
+  .tide {
+    height: 8px;
+    color: hsl(var(--border));
+    background: radial-gradient(circle at 8px -2px, transparent 7px, currentColor 7px, currentColor 8px, transparent 8px) 0 0 / 16px 8px repeat-x;
+  }
+}
+
+/* ---- Motion: every effect below is removed under prefers-reduced-motion ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s var(--ease-out-soft), transform 0.9s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.page-enter {
+  animation: page-in 0.5s var(--ease-out-soft) both;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-drift {
+  animation: hero-drift 24s ease-out both;
+}
+@keyframes hero-drift {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+
+.rise-in {
+  animation: rise-in 1s var(--ease-out-soft) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+.img-zoom img {
+  transition: transform 1.2s var(--ease-out-soft);
+}
+.img-zoom:hover img {
+  transform: scale(1.04);
+}
+
+.row-in {
+  animation: page-in 0.35s var(--ease-out-soft) both;
+}
+
+.shimmer {
+  background: linear-gradient(100deg, hsl(var(--muted)) 40%, hsl(var(--background)) 50%, hsl(var(--muted)) 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .page-enter, .hero-drift, .rise-in, .row-in, .shimmer { animation: none; }
+  .img-zoom img, .link-underline { transition: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
