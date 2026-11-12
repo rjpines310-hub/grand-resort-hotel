@@ -1,0 +1,8 @@
+{
+  "name": "grand-resort-hotel",
+  "private": true,
+  "description": "Deployment root: the website lives in frontend/, the API in backend/.",
+  "engines": {
+    "node": "22.x"
+  }
+}

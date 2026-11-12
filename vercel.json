@@ -4,6 +4,9 @@
   "installCommand": "npm ci --prefix frontend --include=dev && npm ci --prefix backend --include=dev",
   "buildCommand": "bash scripts/vercel-build.sh",
   "outputDirectory": "frontend/dist",
+  "regions": [
+    "sin1"
+  ],
   "functions": {
     "api/index.ts": {
       "maxDuration": 30,
@@ -11,8 +14,17 @@
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/health", "destination": "/api" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/health",
+      "destination": "/api"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
